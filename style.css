@@ -1,0 +1,195 @@
+/* style.css */
+
+/* Основной шрифт и фон */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 30px;
+    background-color: #1a1a2e; /* Глубокий темно-синий */
+    color: #e6e6e6;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #4db8ff;
+    margin-bottom: 40px;
+}
+
+/* Сетка для основного блока */
+.game-board {
+    display: flex;
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+    justify-content: space-between;
+}
+
+/* Оформление контейнеров */
+.parts-inventory, .motherboard {
+    background: #16213e; /* Чуть светлее фона */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    flex: 1; /* Чтобы блоки были одинаковой ширины */
+    border: 1px solid #2d4059;
+}
+
+h3 {
+    border-bottom: 2px solid #e94560; /* Красный акцент */
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #fff;
+}
+
+/* Оформление деталей */
+.part {
+    position: relative;
+    background: linear-gradient(135deg, #e94560, #a92a3c); /* Градиент */
+    color: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    cursor: grab;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease; /* Плавные переходы */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+/* Эффект блика на детали */
+.part::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 90%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.part:active {
+    cursor: grabbing;
+    transform: scale(0.98);
+}
+
+/* Эффект свечения при наведении */
+.part:hover {
+    box-shadow: 0 0 15px #e94560;
+}
+
+/* Оформление слотов (зон сброса) */
+.drop-zone {
+    background-color: #0f131f; /* Темный фон для слотов */
+    border: 2px dashed #4db8ff; /* Голубой пунктир */
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    text-align: center;
+    min-height: 25px;
+    transition: all 0.3s ease;
+    color: #4db8ff;
+    position: relative;
+}
+
+/* Эффект свечения при перетаскивании НАД слотом */
+.drop-zone.hovered {
+    background-color: #1a2a44;
+    border-color: #4CAF50; /* Зеленый при наведении */
+    box-shadow: 0 0 15px #4CAF50;
+}
+
+/* Скрываем текст внутри слота, если туда положили деталь */
+.drop-zone .part {
+    margin: 0;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 8px; /* Чтобы деталь закрыла слот */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* style.css (продолжение) */
+
+/* Победное модальное окно */
+#victory-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8); /* Полупрозрачный фон */
+    display: none; /* Скрыто по умолчанию */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: #16213e;
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px #4CAF50;
+    border: 3px solid #4CAF50;
+}
+
+.modal-content h2 {
+    color: #4CAF50;
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.modal-content button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+
+.modal-content button:hover {
+    background-color: #3e8e41;
+}
+
+/* Если ширина экрана меньше 768px (планшеты и телефоны) */
+@media (max-width: 768px) {
+    .game-board {
+        flex-direction: column; /* Выстраиваем колонкой: детали сверху, плата снизу */
+        gap: 20px;
+    }
+    
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .parts-inventory, .motherboard {
+        min-height: auto; /* Убираем жесткую высоту */
+    }
+}

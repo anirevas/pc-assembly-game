@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тренажер: Собери ПК</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Собери компьютер</h1>
+    
+    <div class="game-board">
+        <div class="parts-inventory">
+            <h3>Комплектующие:</h3>
+            <div class="part" draggable="true" id="cpu">Процессор</div>
+            <div class="part" draggable="true" id="ram">Оперативная память</div>
+            <div class="part" draggable="true" id="gpu">Видеокарта</div>
+        </div>
+
+        <div class="motherboard">
+            <h3>Материнская плата:</h3>
+            <div class="drop-zone" data-target="cpu">Сокет процессора</div>
+            <div class="drop-zone" data-target="ram">Слоты ОЗУ</div>
+            <div class="drop-zone" data-target="gpu">Слот PCI-E</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mobile-drag-drop@2.3.0-rc.2/index.min.js"></script>
+
+<script>
+    MobileDragDrop.polyfill({
+        // Это настройка, чтобы экран не прокручивался, когда мы тащим деталь
+        holdToDrag: 300 
+    });
+    
+    // Отключаем стандартный скролл при перетаскивании на iOS
+    window.addEventListener('touchmove', function() {}, {passive: false});
+</script>
+
+    <script src="int.js"></script>
+</body>
+</html>
